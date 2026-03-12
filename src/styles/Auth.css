@@ -1,0 +1,169 @@
+/* ============================================
+   AUTH — Premium Login & Signup Pages
+   Refined for No-Nav Fullscreen Experience
+   ============================================ */
+.auth-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+/* Left Visual Panel - More "Set" / Attractive */
+.auth-visual-panel {
+    position: relative;
+    background: var(--secondary-color);
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    padding: 80px;
+    overflow: hidden;
+}
+.auth-panel-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1500&q=80')
+        center/cover no-repeat;
+    opacity: 0.12;
+}
+.auth-panel-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #020617 0%, transparent 100%);
+}
+.auth-panel-orb {
+    position: absolute; border-radius: 50%; filter: blur(120px); pointer-events: none;
+}
+.auth-panel-orb.orb-a { width: 500px; height: 500px; background: var(--primary-color); top: -200px; left: -100px; opacity: 0.2; }
+.auth-panel-orb.orb-b { width: 400px; height: 400px; background: var(--accent-color); bottom: -100px; right: -100px; opacity: 0.15; }
+
+.auth-panel-content { position: relative; z-index: 10; padding-top: 100px; }
+.auth-panel-logo {
+    display: flex; align-items: center; gap: 14px;
+    color: white; font-size: 1.8rem; font-weight: 900; text-decoration: none;
+    position: absolute; top: 0; left: 0;
+}
+.auth-panel-logo-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--primary-color), #fbbf24);
+    border-radius: 16px; color: white;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 25px var(--primary-glow);
+}
+
+.auth-panel-quote {
+    font-size: 3.5rem; font-weight: 950; color: white;
+    line-height: 1.05; letter-spacing: -3px; margin-bottom: 24px;
+}
+.auth-panel-quote span { color: var(--primary-color); }
+.auth-panel-subtext { color: #94a3b8; font-size: 1.2rem; line-height: 1.7; max-width: 500px; }
+
+.auth-panel-stats {
+    display: flex; gap: 40px; margin-top: 60px;
+    padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.08);
+    position: relative; z-index: 10;
+}
+.auth-stat strong { display: block; font-size: 2.2rem; font-weight: 900; color: white; letter-spacing: -1.5px; }
+.auth-stat span { font-size: 0.85rem; color: #64748b; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; }
+
+/* Right Form Panel */
+.auth-form-panel {
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 80px 10%;
+    background: white; position: relative;
+}
+
+/* Home Navigation Link */
+.auth-back-home {
+    position: absolute; top: 40px; right: 40px;
+    display: flex; align-items: center; gap: 10px;
+    color: var(--text-muted); font-weight: 800; font-size: 0.95rem;
+    padding: 10px 20px; border-radius: var(--radius-full);
+    border: 1px solid var(--surface-light);
+    transition: var(--transition-spring);
+    text-decoration: none;
+}
+.auth-back-home:hover {
+    background: var(--bg-color); color: var(--secondary-color);
+    transform: translateX(-5px); border-color: var(--primary-color);
+}
+
+.auth-form-container { max-width: 440px; width: 100%; }
+
+.auth-form-header { margin-bottom: 50px; text-align: left; }
+.auth-form-header h1 {
+    font-size: 3.2rem; font-weight: 950; color: var(--secondary-color);
+    letter-spacing: -2px; margin-bottom: 12px;
+}
+.auth-form-header p { color: var(--text-muted); font-size: 1.15rem; font-weight: 500; }
+
+/* Form Field Refinements */
+.auth-form-field { margin-bottom: 24px; }
+.auth-form-label {
+    display: block; font-weight: 900; color: var(--secondary-color);
+    font-size: 0.85rem; margin-bottom: 12px; letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+.auth-field-wrap { position: relative; display: flex; align-items: center; }
+.auth-field-icon {
+    position: absolute; left: 20px;
+    color: var(--text-muted); pointer-events: none;
+    transition: var(--transition-fast);
+}
+.auth-form-input {
+    width: 100%; padding: 18px 20px 18px 56px;
+    border: 2px solid var(--surface-muted);
+    border-radius: var(--radius-lg);
+    font-size: 1rem; font-weight: 600;
+    color: var(--text-main); background: #f8fafc;
+    transition: var(--transition-spring);
+    outline: none;
+}
+.auth-form-input:focus {
+    border-color: var(--primary-color); background: white;
+    box-shadow: 0 0 0 5px var(--primary-glow);
+}
+.auth-field-wrap:focus-within .auth-field-icon { color: var(--primary-color); transform: scale(1.1); }
+
+/* Error Styling */
+.auth-error-msg {
+    background: #fff1f2; color: #e11d48;
+    border: 1px solid #fecdd3; border-radius: var(--radius-md);
+    padding: 16px 20px; margin-bottom: 30px;
+    font-size: 0.92rem; font-weight: 800;
+    display: flex; align-items: center; gap: 12px;
+    border-left: 5px solid #e11d48;
+    animation: fadeInUp 0.4s ease-out;
+}
+
+/* Submit Button */
+.auth-submit-btn {
+    width: 100%; padding: 20px;
+    font-size: 1.15rem; font-weight: 900;
+    margin-top: 15px; border-radius: var(--radius-lg) !important;
+}
+
+/* Footer Link */
+.auth-form-footer {
+    text-align: center; margin-top: 40px;
+    color: var(--text-muted); font-size: 1.05rem; font-weight: 700;
+}
+.auth-form-footer a {
+    color: var(--primary-color); font-weight: 900;
+    text-decoration: none; margin-left: 5px;
+    transition: var(--transition-fast);
+    border-bottom: 2.5px solid transparent;
+}
+.auth-form-footer a:hover { color: var(--primary-hover); border-color: var(--primary-color); }
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .auth-page { grid-template-columns: 1fr; }
+    .auth-visual-panel { display: none; }
+    .auth-form-panel { padding: 100px 5%; }
+    .auth-back-home { top: 30px; right: 30px; }
+}
+
+@media (max-width: 480px) {
+    .auth-form-header h1 { font-size: 2.5rem; }
+    .auth-form-panel { padding: 80px 6%; }
+}

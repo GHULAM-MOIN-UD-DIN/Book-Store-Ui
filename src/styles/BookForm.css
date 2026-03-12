@@ -1,0 +1,156 @@
+/* ============================================
+   BOOK FORM (Add / Edit) — End-Level Premium
+   ============================================ */
+.book-form-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 5% 120px;
+}
+
+/* Page Hero Banner */
+.book-form-banner {
+    position: relative;
+    background:
+        linear-gradient(135deg, rgba(15,23,42,0.96), rgba(30,41,59,0.92)),
+        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80')
+        center/cover;
+    border-radius: var(--radius-2xl);
+    padding: 70px 60px 120px;
+    margin-bottom: -70px;
+    overflow: hidden;
+}
+.book-form-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at top right, rgba(99,102,241,0.3), transparent 60%),
+                radial-gradient(circle at bottom left, rgba(245,158,11,0.15), transparent 60%);
+}
+.book-form-banner-content { position: relative; z-index: 1; }
+.book-form-banner-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3);
+    color: var(--primary-color); padding: 8px 20px;
+    border-radius: var(--radius-full); font-weight: 900;
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px;
+}
+.book-form-banner h1 {
+    font-size: 3.5rem; font-weight: 900; color: white;
+    letter-spacing: -2px; margin-bottom: 12px;
+}
+.book-form-banner p { color: #94a3b8; font-size: 1.1rem; }
+
+/* Form Card */
+.book-form-card {
+    background: white;
+    border-radius: var(--radius-2xl);
+    padding: 60px;
+    box-shadow: var(--shadow-premium);
+    border: 1px solid var(--surface-light);
+    position: relative;
+    overflow: hidden;
+}
+.book-form-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+}
+
+/* Form Section Header */
+.book-form-section-title {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 40px; padding-bottom: 24px;
+    border-bottom: 1px solid var(--surface-light);
+}
+.book-form-icon-wrap {
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(245,158,11,0.2));
+    color: var(--primary-color); border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 18px rgba(245,158,11,0.12);
+}
+.book-form-section-title h2 {
+    font-size: 2.2rem; font-weight: 900; color: var(--secondary-color);
+    letter-spacing: -1px;
+}
+.book-form-section-title p { color: var(--text-muted); font-size: 1rem; margin-top: 4px; }
+
+/* Grid */
+.book-form-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+}
+.full-width { grid-column: span 2; }
+
+/* Groups */
+.book-form-group { position: relative; }
+.book-form-label {
+    display: block; font-weight: 800; color: var(--secondary-color);
+    font-size: 0.85rem; text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 12px;
+}
+
+/* Input With Icon */
+.input-with-icon { position: relative; }
+.input-icon-left {
+    position: absolute; left: 18px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted); pointer-events: none;
+    transition: color 0.3s ease;
+}
+.input-with-icon:focus-within .input-icon-left { color: var(--primary-color); }
+
+.book-form-input {
+    width: 100%; padding: 16px 18px 16px 50px;
+    border: 2px solid var(--surface-muted);
+    border-radius: var(--radius-md);
+    font-size: 1rem; font-weight: 600; color: var(--text-main);
+    background: var(--bg-color); transition: var(--transition-fast); outline: none;
+}
+.book-form-input:focus {
+    border-color: var(--primary-color); background: white;
+    box-shadow: 0 0 0 4px var(--primary-glow);
+}
+.book-form-input:not(.input-with-icon .book-form-input) { padding-left: 18px; }
+
+/* Tip text under field */
+.form-field-hint {
+    margin-top: 8px; font-size: 0.82rem; color: var(--text-muted); font-weight: 600;
+}
+
+/* Progress Steps */
+.form-progress-steps {
+    display: flex; gap: 10px; margin-bottom: 48px;
+}
+.form-step {
+    flex: 1; padding: 14px 20px; border-radius: var(--radius-md);
+    border: 2px solid var(--surface-muted); text-align: center;
+    font-weight: 800; font-size: 0.88rem; color: var(--text-muted);
+    transition: var(--transition-fast);
+}
+.form-step.active { border-color: var(--primary-color); color: var(--primary-color); background: rgba(245,158,11,0.05); }
+.form-step.done { border-color: var(--success); color: var(--success); background: rgba(16,185,129,0.05); }
+
+/* Actions */
+.book-form-actions {
+    display: flex; justify-content: flex-end; gap: 16px;
+    margin-top: 48px; padding-top: 36px;
+    border-top: 1px dashed var(--surface-muted);
+}
+.btn-cancel {
+    background: var(--bg-color); color: var(--text-muted);
+    padding: 14px 30px; border-radius: var(--radius-full);
+    font-weight: 800; border: none; cursor: pointer;
+    display: flex; align-items: center; gap: 10px;
+    transition: var(--transition-fast);
+}
+.btn-cancel:hover { background: var(--surface-muted); color: var(--text-main); }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .book-form-grid { grid-template-columns: 1fr; }
+    .full-width { grid-column: span 1; }
+    .book-form-card { padding: 36px 28px; }
+    .book-form-banner { padding: 50px 30px 110px; }
+    .book-form-banner h1 { font-size: 2.5rem; }
+    .book-form-actions { flex-direction: column-reverse; }
+    .book-form-actions > * { width: 100%; justify-content: center; }
+}
